@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Kuliah UNY Wates</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e8f5e8 0%, #fce4ec 100%);
+            font-family: 'Arial', sans-serif;
+            color: #333;
+        }
+        .navbar {
+            background-color: #4caf50 !important;
+        }
+        .navbar-brand, .nav-link {
+            color: #fff !important;
+        }
+        .btn-primary {
+            background-color: #e91e63;
+            border-color: #e91e63;
+        }
+        .btn-primary:hover {
+            background-color: #c2185b;
+            border-color: #c2185b;
+        }
+        .btn-success {
+            background-color: #4caf50;
+            border-color: #4caf50;
+        }
+        .btn-success:hover {
+            background-color: #388e3c;
+            border-color: #388e3c;
+        }
+        .btn-danger {
+            background-color: #f44336;
+            border-color: #f44336;
+        }
+        .table {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .table thead {
+            background-color: #4caf50;
+            color: #fff;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .form-control {
+            border-radius: 10px;
+        }
+        .alert {
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Jadwal Kuliah UNY Wates</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('all')">Tampilkan Semua</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('searchHari')">Cari Hari</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('add')">Tambah Jadwal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('delete')">Hapus Jadwal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('edit')">Edit Jadwal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('searchDosen')">Cari Dosen</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div id="all" class="section">
+            <h2 class="text-center mb-4" style="color: #4caf50;">Semua Jadwal Kuliah</h2>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Hari</th>
+                            <th>Mata Kuliah</th>
+                            <th>Dosen</th>
+                            <th>Ruang</th>
+                            <th>Jam</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jadwalTable">
+                        <!-- Data akan diisi oleh JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="searchHari" class="section d-none">
+            <h2 class="text-center mb-4" style="color: #4caf50;">Cari Jadwal Berdasarkan Hari</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <input type="text" id="hariInput" class="form-control mb-3" placeholder="Masukkan kode hari (SEN/SEL/RAB/KAM/JUM)">
+                    <button class="btn btn-primary w-100" onclick="cariHari()">Cari</button>
+                </div>
+            </div>
+            <div id="hasilHari" class="mt-4"></div>
+        </div>
+
+        <div id="add" class="section d-none">
+            <h2 class="text-center mb-4" style="color: #4caf50;">Tambah Jadwal Baru</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <form id="addForm">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="addHari" placeholder="Kode Hari (SEN/SEL/RAB/KAM/JUM)" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="addMatkul" placeholder="Nama Mata Kuliah" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="addDosen" placeholder="Nama Dosen" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="addAlias" placeholder="Alias Dosen" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="addRuang" placeholder="Ruang" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="addJam" placeholder="Jam" required>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Tambah</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="delete" class="section d-none">
+            <h2 class="text-center mb-4" style="color: #4caf50;">Hapus Jadwal</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <input type="text" id="deleteMatkul" class="form-control mb-3" placeholder="Masukkan nama mata kuliah">
+                    <button class="btn btn-danger w-100" onclick="hapusJadwal()">Hapus</button>
+                </div>
+            </div>
+            <div id="hasilDelete" class="mt-4"></div>
+        </div>
+
+        <div id="edit" class="section d-none">
+            <h2 class="text-center mb-4" style="color: #4caf50;">Edit Jadwal</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <input type="text" id="editMatkul" class="form-control mb-3" placeholder="Masukkan nama mata kuliah">
+                    <button class="btn btn-primary w-100 mb-3" onclick="loadEditForm()">Cari untuk Edit</button>
+                    <form id="editForm" class="d-none">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="editHari" placeholder="Hari" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="editDosen" placeholder="Dosen" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="editRuang" placeholder="Ruang" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="editJam" placeholder="Jam" required>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Update</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="searchDosen" class="section d-none">
+            <h2 class="text-center mb-4" style="color: #4caf50;">Cari Jadwal Berdasarkan Dosen</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <input type="text" id="dosenInput" class="form-control mb-3" placeholder="Masukkan nama dosen">
+                    <button class="btn btn-primary w-100" onclick="cariDosen()">Cari</button>
+                </div>
+            </div>
+            <div id="hasilDosen" class="mt-4"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const STORAGE_KEY = 'jadwalKuliah';
+
+        function loadData() {
+            const data = localStorage.getItem(STORAGE_KEY);
+            return data ? JSON.parse(data) : [
+                { hari: "SEN", matkul: "Pendidikan Agama Islam", dosen: "Drs. H. Ahmad Fauzi, M.Ag.", alias: "Fauzi", ruang: "R101", jam: "07.30 - 09.30" },
+                { hari: "SEN", matkul: "Matematika 1", dosen: "Dr. Atika Rahayu, M.Sc.", alias: "Atika", ruang: "R102", jam: "09.30 - 12.00" },
+                { hari: "SEL", matkul: "Pendidikan Kewarganegaraan", dosen: "Dr. Wawan Prasetyo, M.Pd.", alias: "Wawan", ruang: "R101", jam: "07.30 - 10.00" },
+                { hari: "SEL", matkul: "Fisika", dosen: "Ir. Tono Widodo, M.Eng.", alias: "Tono", ruang: "R102", jam: "10.00 - 12.30" },
+                { hari: "RAB", matkul: "Algoritma dan Pemrograman", dosen: "Dr. Rifat Nurhadi, M.Kom.", alias: "Rifat", ruang: "R101", jam: "07.30 - 10.00" },
+                { hari: "RAB", matkul: "Elektronika Dasar", dosen: "Dr. Rina Lestari, M.Eng.", alias: "Rina", ruang: "R102", jam: "10.00 - 12.30" },
+                { hari: "KAM", matkul: "Praktik Algoritma", dosen: "Rizky Ananda, S.Kom., M.Kom.", alias: "Rizky", ruang: "LAB1", jam: "07.30 - 10.30" },
+                { hari: "KAM", matkul: "Praktik Elektronika Dasar", dosen: "Joko Santoso, S.T., M.T.", alias: "Joko", ruang: "LAB2", jam: "10.30 - 13.00" },
+                { hari: "JUM", matkul: "Praktik Desain Sistem Elektronika", dosen: "Hendra Yulianto, S.T., M.Eng.", alias: "Hendra", ruang: "LAB1", jam: "07.30 - 10.00" },
+                { hari: "JUM", matkul: "Praktik Alat Ukur dan Pengukuran", dosen: "Fajar Setiawan, S.T., M.T.", alias: "Fajar", ruang: "LAB2", jam: "10.00 - 11.00" }
+            ];
+        }
+
+        function saveData(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        let jadwal = loadData();
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.add('d-none'));
+            document.getElementById(sectionId).classList.remove('d-none');
+            if (sectionId === 'all') tampilSemua();
+        }
+
+        function tampilSemua() {
+            const table = document.getElementById('jadwalTable');
+            table.innerHTML = '';
+            jadwal.forEach((item, index) => {
+                table.innerHTML += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${item.hari}</td>
+                        <td>${item.matkul}</td>
+                        <td>${item.dosen}</td>
+                        <td>${item.ruang}</td>
+                        <td>${item.jam}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        function cariHari() {
+            const kode = document.getElementById('hariInput').value.toUpperCase();
+            const hasil = document.getElementById('hasilHari');
+            hasil.innerHTML = '';
+            const filtered = jadwal.filter(item => item.hari === kode);
+            if (filtered.length > 0) {
+                filtered.forEach(item => {
+                    hasil.innerHTML += `
+                        <div class="card p-3 mb-3">
+                            <h5>${item.matkul}</h5>
+                            <p>Dosen: ${item.dosen}</p>
+                            <p>Ruang: ${item.ruang}</p>
+                            <p>Jam: ${item.jam}</p>
+                        </div>
+                    `;
+                });
+            } else {
+                hasil.innerHTML = '<div class="alert alert-warning">Tidak ada jadwal pada hari tersebut.</div>';
+            }
+        }
+
+        document.getElementById('addForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const baru = {
+                hari: document.getElementById('addHari').value,
+                matkul: document.getElementById('addMatkul').value,
+                dosen: document.getElementById('addDosen').value,
+                alias: document.getElementById('addAlias').value,
+                ruang: document.getElementById('addRuang').value,
+                jam: document.getElementById('addJam').value
+            };
+            jadwal.push(baru);
+            saveData(jadwal);
+            alert('Jadwal berhasil ditambahkan!');
+            this.reset();
+        });
+
+        function hapusJadwal() {
+            const matkul = document.getElementById('deleteMatkul').value;
+            const index = jadwal.findIndex(item => item.matkul === matkul);
+            const hasil = document.getElementById('hasilDelete');
+            if (index !== -1) {
+                jadwal.splice(index, 1);
+                saveData(jadwal);
+                hasil.innerHTML = '<div class="alert alert-success">Jadwal berhasil dihapus.</div>';
+            } else {
+                hasil.innerHTML = '<div class="alert alert-danger">Jadwal tidak ditemukan.</div>';
+            }
+        }
+
+        function loadEditForm() {
+            const matkul = document.getElementById('editMatkul').value;
+            const item = jadwal.find(i => i.matkul === matkul);
+            if (item) {
+                document.getElementById('editHari').value = item.hari;
+                document.getElementById('editDosen').value = item.dosen;
+                document.getElementById('editRuang').value = item.ruang;
+                document.getElementById('editJam').value = item.jam;
+                document.getElementById('editForm').classList.remove('d-none');
+            } else {
+                alert('Jadwal tidak ditemukan.');
+            }
+        }
+
+        document.getElementById('editForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const matkul = document.getElementById('editMatkul').value;
+            const item = jadwal.find(i => i.matkul === matkul);
+            if (item) {
+                item.hari = document.getElementById('editHari').value;
+                item.dosen = document.getElementById('editDosen').value;
+                item.ruang = document.getElementById('editRuang').value;
+                item.jam = document.getElementById('editJam').value;
+                saveData(jadwal);
+                alert('Jadwal berhasil diperbarui!');
+                this.reset();
+                this.classList.add('d-none');
+            }
+        });
+
+        function cariDosen() {
+            const nama = document.getElementById('dosenInput').value;
+            const hasil = document.getElementById('hasilDosen');
+            hasil.innerHTML = '';
+            const filtered = jadwal.filter(item => item.dosen.includes(nama) || item.alias === nama);
+            if (filtered.length > 0) {
+                filtered.forEach(item => {
+                    hasil.innerHTML += `
+                        <div class="card p-3 mb-3">
+                            <p>[${item.hari}] ${item.matkul} (${item.jam}, ${item.ruang})</p>
+                        </div>
+                    `;
+                });
+            } else {
+                hasil.innerHTML = '<div class="alert alert-warning">Tidak ada jadwal untuk dosen tersebut.</div>';
+            }
+        }
+
+        // Load initial data
+        tampilSemua();
+    </script>
+</body>
+</html>
